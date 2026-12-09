@@ -1,0 +1,10 @@
+# Put your citations in ./data/citations.jsonl, then: docker compose run --rm refwarden
+services:
+  refwarden:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/data
+    command: ["/data/citations.jsonl"]
